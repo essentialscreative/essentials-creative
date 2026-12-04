@@ -24,6 +24,7 @@
 .ecs .trio button:nth-child(2){transform:translateY(-28px)}
 .ecs .trio img{width:100%;height:100%;object-fit:cover;display:block}
 .ecs .trio button.art{background:#fff}
+.ecs .ser .kind{display:block;color:var(--mute);margin-top:3px}
 .ecs .trio button.art img{object-fit:contain;padding:7% 12% 9%;filter:drop-shadow(0 2px 2px rgba(26,23,21,.18)) drop-shadow(0 14px 18px rgba(26,23,21,.22))}
 .ecs .bar{position:sticky;top:84px;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
 .ecs .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
@@ -264,7 +265,7 @@ function cards(){grid.innerHTML=D.filter(d=>series==='All'||d.series===series||(
   return `<div class="card${m?' has-mock':''}"><button class="pick" data-slug="${d.slug}" aria-label="${esc(d.title)}, ${esc(d.from)}">
   <span class="frame">${m?`<img class="mock" src="${m}" alt="" loading="lazy">`:''}<img class="art" src="${d.art}" alt="" loading="lazy" width="${d.w}" height="${d.h}"></span>
   <span class="meta"><b>${esc(d.title)}</b><span>${esc(d.from)}</span></span></button>
-  <span class="under"><span class="ser">${esc(d.series)}${d.kinds?' · '+esc(d.kinds):''}</span>${cols.length>1?`<span class="dots">${cols.map((c,i)=>`<button data-src="${d.mocks[c]}" aria-pressed="${i===0}" aria-label="Show ${esc(d.title)} on a ${c.toLowerCase()} tee" style="background:${HEX[c]||'#ccc'}"></button>`).join('')}</span>`:''}</span></div>`}).join('');}
+  <span class="under"><span class="ser">${esc(d.series)}${d.kinds?`<span class="kind">${esc(d.kinds)}</span>`:''}</span>${cols.length>1?`<span class="dots">${cols.map((c,i)=>`<button data-src="${d.mocks[c]}" aria-pressed="${i===0}" aria-label="Show ${esc(d.title)} on a ${c.toLowerCase()} tee" style="background:${HEX[c]||'#ccc'}"></button>`).join('')}</span>`:''}</span></div>`}).join('');}
 const SIZES=['XS','S','M','L','XL','2XL','3XL'];
 function orderForm(d,r,color){const v=k=>esc(fv[k]||'');const sel=(name,opts,def)=>`<select name="${name}" required>${opts.map(o=>`<option ${(fv[name]||def)===o?'selected':''}>${o}</option>`).join('')}</select>`;
   const cols=Object.keys(d.mocks).length?Object.keys(d.mocks):['Black','White'];
