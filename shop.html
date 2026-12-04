@@ -23,6 +23,8 @@
 .ecs .trio button{border:0;padding:0;background:var(--tile);aspect-ratio:1/1;overflow:hidden}
 .ecs .trio button:nth-child(2){transform:translateY(-28px)}
 .ecs .trio img{width:100%;height:100%;object-fit:cover;display:block}
+.ecs .trio button.art{background:#fff}
+.ecs .trio button.art img{object-fit:contain;padding:7% 12% 9%;filter:drop-shadow(0 2px 2px rgba(26,23,21,.18)) drop-shadow(0 14px 18px rgba(26,23,21,.22))}
 .ecs .bar{position:sticky;top:84px;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
 .ecs .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
 .ecs .chips{display:flex;gap:4px;flex-wrap:wrap}
@@ -194,7 +196,7 @@
 <main class="ecs" data-view="tee">
 <div class="wrap"><section class="top">
 <div><p class="eyebrow">Shop · 18 works</p><h1>Collect the work</h1><p class="lead">Tees and linen tapestries from the Essentials Creative collective. Shipping and tax are included in the price.</p></div>
-<div class="trio"><button data-slug="rhizomatic-plant-story-0" aria-label="Metl · Maguey"><img src="assets/images/shop/mockups/rhizomatic-plant-story-0--black.jpg?v=ade9e745" alt=""></button><button data-slug="metl-agave" aria-label="Metl · Agave"><img src="assets/images/shop/mockups/metl-agave--white.jpg?v=58a155a4" alt=""></button><button data-slug="rhizomatic-plant-story-3" aria-label="Nochtli · Nopal"><img src="assets/images/shop/mockups/rhizomatic-plant-story-3--white.jpg?v=96aae045" alt=""></button></div></section></div>
+<div class="trio"><button data-slug="afterworld-zen-garden" aria-label="Zen Garden"><img src="assets/images/shop/mockups/afterworld-zen-garden--black.jpg?v=ff622533" alt=""></button><button data-slug="afterworld-purgatory-i" aria-label="Purgatory I"><img src="assets/images/shop/mockups/afterworld-purgatory-i--white.jpg?v=9b52650d" alt=""></button><button data-slug="rhizomatic-plant-story-0" aria-label="Metl · Maguey"><img src="assets/images/shop/mockups/rhizomatic-plant-story-0--black.jpg?v=ade9e745" alt=""></button></div></section></div>
 <div class="bar"><div class="wrap"><div class="chips" id="chips" role="group" aria-label="Filter by series"></div>
 <div class="seg" id="seg" role="group" aria-label="Show"><button data-v="tee" aria-pressed="true">On a tee</button><button data-v="art" aria-pressed="false">The artwork</button></div></div></div>
 <div class="wrap"><div class="grid" id="grid"></div>
