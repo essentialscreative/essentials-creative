@@ -278,7 +278,9 @@ function orderForm(d,r,color){const v=k=>esc(fv[k]||'');const sel=(name,opts,def
     <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button type="submit">Send order request</button>
     <p class="fine" style="margin:0">No payment now. We'll email you to confirm your order and send a payment link.</p></form>`}
-function open(slug){const d=D.find(x=>x.slug===slug);if(!d)return;
+const gcQ=[],gcOk=()=>window.goatcounter&&goatcounter.count,gcSend=o=>{try{goatcounter.count(o)}catch(_){}};
+const gc=(k,slug,t)=>{const o={path:k+'-'+slug,title:t,event:true};if(gcOk())return gcSend(o);if(gcQ.push(o)>1)return;let n=0;const iv=setInterval(()=>{if(gcOk()){clearInterval(iv);gcQ.splice(0).forEach(gcSend)}else if(++n>40){clearInterval(iv);gcQ.length=0}},250)};
+function open(slug){const d=D.find(x=>x.slug===slug);if(!d)return;gc('view',slug,d.title);
   const imgs=[...Object.entries(d.mocks).map(([c,src])=>({src,alt:`${d.title} on a ${c.toLowerCase()} tee`,color:c})),{src:d.art,alt:d.title}];
   const rows=[];d.products.forEach(p=>{if(p.dims&&p.dims.length)p.dims.forEach(x=>rows.push({key:p.label+'|'+x.d,name:`${p.label}, ${x.d}`,price:'$'+x.p,p}));else rows.push({key:p.label,name:p.label,price:p.price,p})});
   let cur=0,pick=0;showForm=CHECKOUT==='form';sent='';fv={};
@@ -296,6 +298,7 @@ function open(slug){const d=D.find(x=>x.slug===slug);if(!d)return;
     <button class="share">Copy link to this piece</button></div></div>`;};
   draw();history.replaceState(null,'','#'+slug);if(!dlg.open)dlg.showModal();
   dlg.onclick=e=>{const t=e.target;
+    if(t.closest('a.buy')){gc('buy',slug,d.title+' · '+rows[pick].name)}
     if(t===dlg||t.closest('.x')){dlg.close();return}
     if(t.closest('[data-act=form]')){showForm=true;draw();const f=dlg.querySelector('.order input[name=name]');if(f)f.focus();return}
     const th=t.closest('.thumbs button');if(th){cur=+th.dataset.i;draw();return}
@@ -307,7 +310,7 @@ function open(slug){const d=D.find(x=>x.slug===slug);if(!d)return;
     if(f._gotcha&&f._gotcha.value)return;b.disabled=true;b.textContent='Sending…';
     const data=new FormData(f);data.append('piece',d.title);data.append('product',r.name);data.append('price',r.price);
     data.append('_subject','Shop order request: '+d.title);
-    fetch(FORM,{method:'POST',body:data,headers:{Accept:'application/json'}}).then(x=>{if(!x.ok)throw 0;sent='ok';showForm=false;draw()})
+    fetch(FORM,{method:'POST',body:data,headers:{Accept:'application/json'}}).then(x=>{if(!x.ok)throw 0;gc('order-request',slug,d.title+' · '+r.name);sent='ok';showForm=false;draw()})
       .catch(()=>{sent='fail';draw()})};
   dlg.onchange=e=>{if(e.target.name==='opt'){pick=+e.target.value;const tee=rows[pick].p.label==='T-Shirt';
     if(tee&&imgs[0].color)cur=imgs[cur].color?cur:0;else if(!tee)cur=imgs.length-1;draw();dlg.querySelector('input:checked').focus()}};}
@@ -320,4 +323,5 @@ document.addEventListener('click',e=>{const dot=e.target.closest('.dots button')
   const c=e.target.closest('[data-slug]');if(c)open(c.dataset.slug)});
 chips();cards();if(location.hash.length>1)open(decodeURIComponent(location.hash.slice(1)));
 </script>
+<script data-goatcounter="https://essentialscreative.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
